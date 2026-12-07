@@ -1,0 +1,12 @@
+{
+  "name": "4m-supplement-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "4M SUPPLEMENT storefront with Vercel Serverless order & receipt email APIs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

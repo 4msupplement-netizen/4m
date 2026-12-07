@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4M SUPPLEMENT | Engineered For Peak Strength</title>
+  <meta name="description" content="4M Supplement official online store. Lab-tested Whey Isolate, Ignite Pre-Workout, Creatine Monohydrate, BCAAs, and custom athlete stacks with 24h express delivery." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-lockup" aria-label="4M Supplement Home">
+        <img src="assets/logo.jpg" alt="4M Supplement Logo" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#shop" class="nav-link">Proteins</a>
+        <a href="#mass-gainers" class="nav-link">Mass Gainers</a>
+        <a href="#oats" class="nav-link">Oats</a>
+        <a href="#pre-workout" class="nav-link">Pre-Workout</a>
+        <a href="#creatine" class="nav-link">Creatine</a>
+        <a href="#fat-burners" class="nav-link">Fat Burners</a>
+        <a href="#fish-oil" class="nav-link">Fish Oil</a>
+        <a href="#multivitamins" class="nav-link">Vitamins</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-icon-text" id="openTrackerBtn" type="button" title="Track Online Orders">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          <span class="hide-sm">Track Order</span>
+        </button>
+
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-wrap">
+      <img src="assets/hero-gym.jpg" alt="4M Supplement Athlete Training" class="hero-bg-img" />
+      <div class="hero-overlay"></div>
+      <canvas id="emberCanvas" class="ember-canvas" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-content" data-reveal="up">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          HPLC LAB-TESTED • CLINICAL DOSING • ZERO FILLERS
+        </div>
+        <h1 class="hero-title">
+          FUEL THE <span class="text-red">IRON.</span><br />
+          OWN EVERY <span class="text-outline">REP.</span>
+        </h1>
+        <p class="hero-subtitle">
+          <strong>4M SUPPLEMENT</strong> delivers pharmaceutical-grade Whey Isolate, high-stim Ignite Pre-Workout, and ultra-pure Micronized Creatine engineered for lifters who demand measurable strength.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#shop" class="btn btn-primary btn-lg">
+            Shop Protein Catalog
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="#stack-finder" class="btn btn-ghost btn-lg">Protein Finder</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num" data-count="27" data-suffix="g">0g</span>
+            <span class="stat-label">Pure Whey Isolate</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-count="100" data-suffix="%">0%</span>
+            <span class="stat-label">Transparent Labels</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-count="24" data-suffix="h">0h</span>
+            <span class="stat-label">Express Dispatch</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-count="4.9" data-decimal="1" data-suffix="★">0★</span>
+            <span class="stat-label">Athlete Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase" data-reveal="left">
+        <div class="emblem-card" id="heroTiltCard">
+          <div class="emblem-glow"></div>
+          <div class="emblem-ring-spin"></div>
+          <img src="assets/logo.jpg" alt="4M Supplement Official Emblem" class="hero-logo-emblem" />
+          <div class="emblem-meta">
+            <span class="emblem-tag">MOST ORDERED IN INDIA</span>
+            <h3>ON PERFORMANCE WHEY 2KG</h3>
+            <p>24g Protein • Added Digestive Enzymes • 54 Servings</p>
+            <button type="button" class="btn btn-primary btn-sm quick-add-hero" data-id="on-whey-2kg">
+              Order 2KG Tub — ₹6,000
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Marquee -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>4M SUPPLEMENT INDIA</span><span class="sep">///</span>
+      <span>100% AUTHENTIC WHEY PROTEINS</span><span class="sep">///</span>
+      <span>ON • MUSCLETECH • AVVATAR • RULE 1</span><span class="sep">///</span>
+      <span>IMPORTED & INDIAN TOP BRANDS</span><span class="sep">///</span>
+      <span>FREE SHIPPING OVER ₹4,000</span><span class="sep">///</span>
+      <span>SELAIYUR, CHENNAI FLAGSHIP STORE</span><span class="sep">///</span>
+      <span>4M SUPPLEMENT INDIA</span><span class="sep">///</span>
+      <span>100% AUTHENTIC WHEY PROTEINS</span><span class="sep">///</span>
+      <span>ON • MUSCLETECH • AVVATAR • RULE 1</span><span class="sep">///</span>
+      <span>IMPORTED & INDIAN TOP BRANDS</span><span class="sep">///</span>
+      <span>FREE SHIPPING OVER ₹4,000</span><span class="sep">///</span>
+      <span>SELAIYUR, CHENNAI FLAGSHIP STORE</span><span class="sep">///</span>
+    </div>
+  </div>
+
+  <!-- Product Catalog Section -->
+  <section class="section" id="shop">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">100% GENUINE PROTEIN INVENTORY</span>
+        <h2 class="section-title">SHOP <span class="text-red">4M</span> PROTEINS</h2>
+        <p class="section-desc">Live stock quantities, verified imported & Indian brands, and direct INR selling rates.</p>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="catalog-controls" data-reveal="up">
+        <div class="category-tabs" id="categoryTabs" role="tablist">
+          <button class="tab-btn active" data-category="all" role="tab">All Proteins</button>
+          <button class="tab-btn" data-category="1kg" role="tab">1 KG Packs</button>
+          <button class="tab-btn" data-category="2kg" role="tab">2 KG Packs</button>
+          <button class="tab-btn" data-category="3kg" role="tab">3 KG Packs</button>
+          <button class="tab-btn" data-category="imported" role="tab">Imported (IMP)</button>
+        </div>
+
+        <div class="catalog-filters">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="productSearch" placeholder="Search whey, creatine, pre..." aria-label="Search supplements" />
+          </div>
+          <select id="productSort" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dedicated Mass Gainers Section -->
+  <section class="section section-dark" id="mass-gainers">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">HIGH-CALORIE SIZE & BULKING FORMULAS</span>
+        <h2 class="section-title">SHOP <span class="text-red">4M</span> MASS GAINERS</h2>
+        <p class="section-desc">Genuine Indian & imported mass gainers in 1 KG to 7 KG packs with live stock and direct INR rates.</p>
+      </div>
+
+      <div class="catalog-controls" data-reveal="up">
+        <div class="category-tabs" id="gainerTabs" role="tablist">
+          <button class="tab-btn active" data-category="all" role="tab">All Mass Gainers</button>
+          <button class="tab-btn" data-category="1kg" role="tab">1 KG</button>
+          <button class="tab-btn" data-category="2kg" role="tab">2 KG</button>
+          <button class="tab-btn" data-category="3kg" role="tab">3 KG</button>
+          <button class="tab-btn" data-category="5kg" role="tab">5 KG</button>
+          <button class="tab-btn" data-category="7kg" role="tab">7 KG</button>
+        </div>
+
+        <div class="catalog-filters">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="gainerSearch" placeholder="Search Dignity, Maxon, Labrada..." aria-label="Search mass gainers" />
+          </div>
+          <select id="gainerSort" class="sort-select" aria-label="Sort mass gainers">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="massGainerGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dedicated High-Protein Oats Section -->
+  <section class="section" id="oats">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">CLEAN BREAKFAST & COMPLEX CARBS</span>
+        <h2 class="section-title">SHOP <span class="text-red">4M</span> HIGH-PROTEIN OATS</h2>
+        <p class="section-desc">Zero-sugar high-protein oats for clean muscle fuel, pre-workout energy, and daily nutrition.</p>
+      </div>
+
+      <div class="product-grid" id="oatsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dedicated Pre-Workout Section -->
+  <section class="section section-dark" id="pre-workout">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">EXPLOSIVE ENERGY, PUMP & RECOVERY</span>
+        <h2 class="section-title">SHOP <span class="text-red">4M</span> PRE-WORKOUTS</h2>
+        <p class="section-desc">Hard-hitting pre-workouts & intra-workout aminos with live stock counts and INR prices.</p>
+      </div>
+
+      <div class="catalog-controls" data-reveal="up">
+        <div class="catalog-filters" style="width:100%; justify-content:space-between;">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="preSearch" placeholder="Search Psychotic, C4, Hyde, Xtend..." aria-label="Search pre-workouts" />
+          </div>
+          <select id="preSort" class="sort-select" aria-label="Sort pre-workouts">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="preWorkoutGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dedicated Creatine Section -->
+  <section class="section" id="creatine">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">ATP POWER, STRENGTH & CELL VOLUME</span>
+        <h2 class="section-title">SHOP <span class="text-red">4M</span> CREATINE</h2>
+        <p class="section-desc">100% pure micronized creatine monohydrate in 100g & 250g tubs with live stock and INR prices.</p>
+      </div>
+
+      <div class="catalog-controls" data-reveal="up">
+        <div class="category-tabs" id="creatineTabs" role="tablist">
+          <button class="tab-btn active" data-category="all" role="tab">All Creatine</button>
+          <button class="tab-btn" data-category="100g" role="tab">100G Packs</button>
+          <button class="tab-btn" data-category="250g" role="tab">250G Packs</button>
+          <button class="tab-btn" data-category="imported" role="tab">Imported (IMP)</button>
+        </div>
+
+        <div class="catalog-filters">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="creatineSearch" placeholder="Search Wellcore, ON, MuscleTech..." aria-label="Search creatine" />
+          </div>
+          <select id="creatineSort" class="sort-select" aria-label="Sort creatine">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="creatineGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dedicated Fat Burners Section -->
+  <section class="section section-dark" id="fat-burners">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">THERMOGENIC SHRED & STIM-FREE L-CARNITINE</span>
+        <h2 class="section-title">SHOP <span class="text-red">4M</span> FAT BURNERS</h2>
+        <p class="section-desc">Extreme thermogenic capsules & liquid L-Carnitine 3000mg with live stock and INR rates.</p>
+      </div>
+
+      <div class="product-grid" id="fatBurnerGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dedicated Fish Oil Section -->
+  <section class="section" id="fish-oil">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">OMEGA-3 JOINT, HEART & RECOVERY SUPPORT</span>
+        <h2 class="section-title">SHOP <span class="text-red">4M</span> FISH OILS</h2>
+        <p class="section-desc">Triple-strength & deep-sea Omega-3 softgels with live stock quantities and INR rates.</p>
+      </div>
+
+      <div class="product-grid" id="fishOilGrid"></div>
+    </div>
+  </section>
+
+  <!-- Dedicated Multi Vitamins Section -->
+  <section class="section section-dark" id="multivitamins">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">DAILY IMMUNITY, BONE & MICRONUTRIENT SUPPORT</span>
+        <h2 class="section-title">SHOP <span class="text-red">4M</span> MULTI VITAMINS</h2>
+        <p class="section-desc">Athlete-grade multivitamins, Vitamin D3, and calcium formulas with live stock and INR rates.</p>
+      </div>
+
+      <div class="product-grid" id="multivitaminGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Stack Builder -->
+  <section class="section" id="stack-finder">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">PERSONALIZED PROTOCOL</span>
+        <h2 class="section-title">BUILD YOUR <span class="text-red">4M</span> STACK</h2>
+        <p class="section-desc">Choose your training goal and stimulant tolerance to unlock a tailored 3-part stack with automatic bundle savings.</p>
+      </div>
+
+      <div class="stack-builder-card" data-reveal="up">
+        <div class="stack-controls">
+          <div class="control-group">
+            <label>1. Protein Goal</label>
+            <div class="pill-options" id="goalOptions">
+              <button type="button" class="pill-opt active" data-goal="lean-muscle">Lean Recovery</button>
+              <button type="button" class="pill-opt" data-goal="value-budget">Budget Value</button>
+              <button type="button" class="pill-opt" data-goal="imported-pro">Imported Pro</button>
+              <button type="button" class="pill-opt" data-goal="mass-oats">Clean Mass & Oats</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>2. Preferred Pack Size</label>
+            <div class="pill-options" id="stimOptions">
+              <button type="button" class="pill-opt active" data-stim="2kg">2 KG / 3 KG Tubs</button>
+              <button type="button" class="pill-opt" data-stim="1kg">1 KG Starter Packs</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-result" id="stackResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Macro & Dosage Calculator + Lab Standards -->
+  <section class="section" id="calculator">
+    <div class="container lab-grid">
+      <div class="lab-standards" data-reveal="right">
+        <span class="eyebrow">QUALITY GUARANTEE</span>
+        <h2 class="section-title">ZERO PROPRIETARY <span class="text-red">BLENDS</span></h2>
+        <p class="section-desc">Every 4M Supplement batch undergoes third-party HPLC potency verification and heavy-metal screening.</p>
+
+        <div class="purity-bars">
+          <div class="purity-item">
+            <div class="purity-label"><span>Protein Bioavailability Index</span><span>99.2%</span></div>
+            <div class="purity-track"><div class="purity-fill" data-width="99.2%"></div></div>
+          </div>
+          <div class="purity-item">
+            <div class="purity-label"><span>HPLC Creatine Assay Purity</span><span>99.9%</span></div>
+            <div class="purity-track"><div class="purity-fill" data-width="99.9%"></div></div>
+          </div>
+          <div class="purity-item">
+            <div class="purity-label"><span>Label Transparency & Exact Dosing</span><span>100%</span></div>
+            <div class="purity-track"><div class="purity-fill" data-width="100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="macro-calc-card" data-reveal="left">
+        <h3>4M Daily Protein & Creatine Calculator</h3>
+        <p class="calc-sub">Enter your stats for exact daily dosing targets.</p>
+        <form id="macroForm" class="macro-form">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="calcWeight">Body Weight (lbs)</label>
+              <input type="number" id="calcWeight" min="80" max="400" value="180" required />
+            </div>
+            <div class="field">
+              <label for="calcDays">Workouts / Week</label>
+              <select id="calcDays">
+                <option value="3">3 Days (Maintenance)</option>
+                <option value="5" selected>5 Days (Hypertrophy)</option>
+                <option value="6">6–7 Days (Athlete)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Calculate My 4M Targets</button>
+        </form>
+
+        <div class="calc-results" id="calcResults">
+          <div class="calc-stat">
+            <span class="calc-val" id="resProtein">180g</span>
+            <span class="calc-lbl">Daily Protein</span>
+          </div>
+          <div class="calc-stat">
+            <span class="calc-val" id="resCreatine">5g</span>
+            <span class="calc-lbl">Daily Creatine</span>
+          </div>
+          <div class="calc-stat">
+            <span class="calc-val" id="resWater">3.8L</span>
+            <span class="calc-lbl">Hydration Target</span>
+          </div>
+        </div>
+        <div class="calc-recs" id="calcRecs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Athlete Reviews -->
+  <section class="section section-dark" id="reviews">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">PROVEN IN THE GYM</span>
+        <h2 class="section-title">ATHLETE <span class="text-red">REVIEWS</span></h2>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid" data-reveal="up"></div>
+    </div>
+  </section>
+
+  <!-- Contact Details & Online Inquiry Hub -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">DIRECT ATHLETE SUPPORT & WHOLESALE</span>
+        <h2 class="section-title">CONTACT <span class="text-red">4M SUPPLEMENT</span></h2>
+        <p class="section-desc">Questions about your online order, supplement stacking, or gym wholesale partnerships? Reach our Selaiyur, Chennai store directly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-panel" data-reveal="right">
+          <div class="contact-brand-banner">
+            <img src="assets/logo.jpg" alt="4M Supplement Logo" />
+            <div>
+              <h3>4M SUPPLEMENT HQ</h3>
+              <span>Official Flagship & Fulfillment Center</span>
+            </div>
+          </div>
+
+          <div class="contact-cards">
+            <div class="c-card">
+              <div class="c-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div>
+                <span class="c-label">Direct Phone & WhatsApp Orders</span>
+                <a href="tel:+917558190490" class="c-val">+91 75581 90490</a>
+              </div>
+            </div>
+
+            <div class="c-card">
+              <div class="c-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <span class="c-label">Orders & Athlete Support Email</span>
+                <a href="mailto:4msupplement@gmail.com" class="c-val">4msupplement@gmail.com</a>
+                <span class="c-sub">Wholesale & Inquiries: 4msupplement@gmail.com</span>
+              </div>
+            </div>
+
+            <div class="c-card">
+              <div class="c-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div>
+                <span class="c-label">Flagship Store & Warehouse</span>
+                <span class="c-val">First Floor, Shop No 3, Thirumalai Complex, No 6 & 7, Hassan Colony, IAF Road, Indra Nagar, Selaiyur, Chennai - 600073</span>
+                <button type="button" class="copy-address-btn" id="copyAddressBtn">Copy Address</button>
+              </div>
+            </div>
+
+            <div class="c-card">
+              <div class="c-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div>
+                <span class="c-label">Dispatch & Store Hours</span>
+                <span class="c-val">Mon–Sat: 7:00 AM – 10:00 PM IST</span>
+                <span class="c-sub">Sun: 9:00 AM – 7:00 PM IST</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form-panel" id="contactForm" data-reveal="left">
+          <h3>Send a Message or Bulk Order Inquiry</h3>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="contactName">Full Name *</label>
+              <input type="text" id="contactName" placeholder="e.g., Karthik Raja" required />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email Address *</label>
+              <input type="email" id="contactEmail" placeholder="yourname@gmail.com" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="contactPhone">Phone / WhatsApp</label>
+              <input type="tel" id="contactPhone" placeholder="+91 75581 90490" />
+            </div>
+            <div class="field">
+              <label for="contactTopic">Inquiry Type</label>
+              <select id="contactTopic">
+                <option value="Order Support">Online Order Support</option>
+                <option value="Stack Consultation">Supplement Stack Advice</option>
+                <option value="Gym Wholesale">Gym & Wholesale Bulk Order</option>
+                <option value="Athlete Sponsorship">Athlete Sponsorship</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contactMessage">Message *</label>
+            <textarea id="contactMessage" rows="4" placeholder="Tell us your fitness goals, order ID, or wholesale quantities..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="contactSubmitBtn">Submit Inquiry</button>
+          <div id="contactTicketBox" class="ticket-box hidden"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-lockup">
+          <img src="assets/logo.jpg" alt="4M Supplement Logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-title"><span class="accent-red">4</span>M</span>
+            <span class="brand-sub">SUPPLEMENT</span>
+          </div>
+        </div>
+        <p>Clinical-grade sports nutrition crafted for strength athletes, bodybuilders, and everyday lifters who refuse compromise.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Store</h4>
+        <a href="#shop">Whey Proteins</a>
+        <a href="#mass-gainers">Mass Gainers</a>
+        <a href="#oats">High-Protein Oats</a>
+        <a href="#pre-workout">Pre-Workouts</a>
+        <a href="#creatine">Creatine Monohydrate</a>
+        <a href="#fat-burners">Fat Burners</a>
+        <a href="#fish-oil">Omega-3 Fish Oils</a>
+        <a href="#multivitamins">Multi Vitamins</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <button type="button" class="footer-link-btn" id="footerTrackBtn">Track Online Order</button>
+        <a href="#calculator">Macro & Dose Lab</a>
+        <a href="#contact">Wholesale Inquiries</a>
+        <a href="#contact">24/7 Support Desk</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="tel:+917558190490">+91 75581 90490</a>
+        <a href="https://wa.me/917558190490" target="_blank" rel="noopener">WhatsApp Direct Orders</a>
+        <a href="mailto:4msupplement@gmail.com">4msupplement@gmail.com</a>
+        <span>Shop No 3, Thirumalai Complex, IAF Rd, Selaiyur, Chennai - 600073</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 4M SUPPLEMENT. All Rights Reserved.</span>
+      <span>Batch Tested • GMP Certified Facility</span>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <img src="assets/logo.jpg" alt="4M" class="mini-logo" />
+        <h3>YOUR 4M ORDER</h3>
+      </div>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <div class="shipping-meter">
+      <p id="shippingMeterText">Add <strong>₹4,000</strong> for FREE Standard Shipping</p>
+      <div class="meter-track"><div class="meter-fill" id="shippingMeterFill"></div></div>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <div class="summary-lines">
+        <div class="sum-line"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="sum-line"><span>Shipping</span><span id="cartShipping">₹0</span></div>
+        <div class="sum-line total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      </div>
+
+      <div class="cart-cta-stack">
+        <button type="button" class="btn btn-primary btn-full btn-lg" id="checkoutBtn">
+          Proceed to Online Checkout
+        </button>
+        <button type="button" class="btn btn-whatsapp btn-full" id="whatsappCartBtn">
+          Order via WhatsApp (+91 75581 90490)
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Quick View / Supplement Facts Modal -->
+  <div class="modal-backdrop" id="quickViewModal">
+    <div class="modal-card modal-lg">
+      <button type="button" class="close-btn modal-close" data-close="quickViewModal">&times;</button>
+      <div id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <!-- Online Order Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card modal-lg">
+      <button type="button" class="close-btn modal-close" data-close="checkoutModal">&times;</button>
+      <div class="checkout-head">
+        <img src="assets/logo.jpg" alt="4M Supplement" class="mini-logo" />
+        <div>
+          <h3>4M ONLINE CHECKOUT</h3>
+          <span class="checkout-sub">Encrypted 256-Bit Order Placement</span>
+        </div>
+      </div>
+
+      <div class="checkout-steps-bar">
+        <span class="c-step active" data-step="1">1. Shipping</span>
+        <span class="c-step" data-step="2">2. Payment</span>
+        <span class="c-step" data-step="3">3. Confirmed</span>
+      </div>
+
+      <form id="checkoutForm">
+        <!-- Step 1 -->
+        <div class="checkout-pane active" data-pane="1">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="ordName">Full Name *</label>
+              <input type="text" id="ordName" required placeholder="Aarav Sharma" />
+            </div>
+            <div class="field">
+              <label for="ordPhone">Mobile / WhatsApp *</label>
+              <input type="tel" id="ordPhone" required placeholder="+91 75581 90490" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ordEmail">Email for Receipt & Tracking *</label>
+            <input type="email" id="ordEmail" required placeholder="yourname@gmail.com" />
+          </div>
+          <div class="field">
+            <label for="ordAddress">House / Street / Landmark *</label>
+            <input type="text" id="ordAddress" required placeholder="No 6 & 7, IAF Road, Selaiyur" />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="ordCity">City & State *</label>
+              <input type="text" id="ordCity" required placeholder="Chennai, Tamil Nadu" />
+            </div>
+            <div class="field">
+              <label for="ordZip">PIN Code *</label>
+              <input type="text" id="ordZip" required placeholder="600073" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Delivery Speed</label>
+            <div class="delivery-options">
+              <label class="radio-card">
+                <input type="radio" name="deliverySpeed" value="standard" checked />
+                <span><strong>Standard Dispatch</strong> (Free over ₹4,000 / ₹149)</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="deliverySpeed" value="express" />
+                <span><strong>Express 24h Air</strong> (+₹299)</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="deliverySpeed" value="pickup" />
+                <span><strong>Selaiyur Store Pickup</strong> (FREE — Collect Today)</span>
+              </label>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="toStep2Btn">Continue to Payment</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="checkout-pane" data-pane="2">
+          <div class="field">
+            <label>Payment Method</label>
+            <div class="delivery-options">
+              <label class="radio-card">
+                <input type="radio" name="paymentType" value="instant" checked />
+                <span><strong>UPI / GPay / PhonePe</strong> — Pay +91 75581 90490 on dispatch confirmation</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="paymentType" value="cod" />
+                <span><strong>Cash on Delivery (COD)</strong> — Pay cash or UPI at doorstep</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="paymentType" value="store" />
+                <span><strong>Pay at Store</strong> — Thirumalai Complex, Selaiyur, Chennai</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="upiInfoBox" class="ticket-box" style="margin-bottom:0.85rem;">
+            <strong>Instant Receipt & WhatsApp Verification:</strong> After placing your order, an itemized receipt is emailed to you &amp; <strong>4msupplement@gmail.com</strong>, and you can confirm via WhatsApp at <strong>+91 75581 90490</strong>.
+          </div>
+
+          <div class="checkout-order-mini" id="checkoutSummaryMini"></div>
+
+          <div class="checkout-nav-btns">
+            <button type="button" class="btn btn-ghost" id="backToStep1Btn">Back</button>
+            <button type="submit" class="btn btn-primary" id="placeOrderBtn">Place Online Order</button>
+          </div>
+        </div>
+
+        <!-- Step 3 (Confirmation) -->
+        <div class="checkout-pane" data-pane="3" id="orderConfirmPane"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Tracker Modal -->
+  <div class="modal-backdrop" id="trackerModal">
+    <div class="modal-card modal-lg">
+      <button type="button" class="close-btn modal-close" data-close="trackerModal">&times;</button>
+      <div class="checkout-head">
+        <img src="assets/logo.jpg" alt="4M Supplement" class="mini-logo" />
+        <div>
+          <h3>4M ORDER TRACKER</h3>
+          <span class="checkout-sub">Track live fulfillment or view your saved orders</span>
+        </div>
+      </div>
+
+      <form id="trackSearchForm" class="track-search-row">
+        <input type="text" id="trackOrderIdInput" placeholder="Enter Order ID (e.g. 4M-2026-1001)" />
+        <button type="submit" class="btn btn-primary">Track</button>
+      </form>
+
+      <div id="trackerResult"></div>
+      <div class="saved-orders-list" id="savedOrdersList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
