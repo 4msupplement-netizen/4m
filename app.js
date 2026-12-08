@@ -801,25 +801,74 @@
         showToast("Add at least one item before ordering via WhatsApp.");
         return;
       }
-      const totals = getCartTotals("standard");
-      const lines = state.cart.map(
-        (item, idx) =>
-          `${idx + 1}. ${item.name} (${item.flavor} • ${item.size}) × ${item.qty} = ${formatMoney(item.price * item.qty)}`
-      );
-      const msg = [
-        "*4M SUPPLEMENT — NEW ORDER*",
-        ...lines,
-        `Subtotal: ${formatMoney(totals.subtotal)}`,
-        `Shipping: Depends on distance (confirmed on dispatch)`,
-        `*Total (excl. distance delivery): ${formatMoney(totals.total)}*`,
-        "",
-        "*Delivery Details (Please fill before sending):*",
-        "Name: ",
-        "Phone: ",
-        "Delivery Address / Location & PIN: "
-      ].join("\n");
-      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+      closeCart();
+      openModal("waLocationModal");
     });
+
+    const waDetectBtn = document.getElementById("waDetectLocBtn");
+    if (waDetectBtn) {
+      waDetectBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          showToast("GPS location not supported on this browser.");
+          return;
+        }
+        waDetectBtn.disabled = true;
+        waDetectBtn.textContent = "Getting GPS...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            const addrEl = document.getElementById("waCustAddress");
+            const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+            if (addrEl) {
+              addrEl.value = addrEl.value.trim() ? `${addrEl.value.trim()}\nGPS: ${mapsLink}` : `GPS: ${mapsLink}`;
+            }
+            waDetectBtn.disabled = false;
+            waDetectBtn.textContent = "📍 GPS Location Added";
+            showToast("GPS location link added!");
+          },
+          () => {
+            waDetectBtn.disabled = false;
+            waDetectBtn.textContent = "📍 Add Current GPS Location";
+            showToast("Location permission denied. Please type your address.");
+          },
+          { timeout: 8000 }
+        );
+      });
+    }
+
+    const waLocForm = document.getElementById("waLocationForm");
+    if (waLocForm) {
+      waLocForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!state.cart.length) return;
+        const name = document.getElementById("waCustName").value.trim();
+        const phone = document.getElementById("waCustPhone").value.trim();
+        const address = document.getElementById("waCustAddress").value.trim();
+        if (!name || !phone || !address) {
+          showToast("Please enter your name, phone, and delivery address.");
+          return;
+        }
+        const totals = getCartTotals();
+        const lines = state.cart.map(
+          (item, idx) =>
+            `${idx + 1}. ${item.name} (${item.flavor} • ${item.size}) × ${item.qty} = ${formatMoney(item.price * item.qty)}`
+        );
+        const msg = [
+          "*4M SUPPLEMENT — NEW WHATSAPP ORDER*",
+          `Customer: ${name}`,
+          `Phone: ${phone}`,
+          `Delivery Location: ${address}`,
+          "",
+          ...lines,
+          `Subtotal: ${formatMoney(totals.subtotal)}`,
+          `Shipping: Depends on distance (confirmed on dispatch)`,
+          `*Total (excl. distance delivery): ${formatMoney(totals.total)}*`
+        ].join("\n");
+        closeModal("waLocationModal");
+        window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+      });
+    }
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (!state.cart.length) {

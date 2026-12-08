@@ -785,6 +785,39 @@
     </div>
   </div>
 
+  <!-- WhatsApp Delivery Location Modal -->
+  <div class="modal-backdrop" id="waLocationModal">
+    <div class="modal-card">
+      <button type="button" class="close-btn modal-close" data-close="waLocationModal">&times;</button>
+      <div class="checkout-head">
+        <img src="assets/logo.jpg" alt="4M Supplement" class="mini-logo" />
+        <div>
+          <h3>WHATSAPP ORDER DETAILS</h3>
+          <span class="checkout-sub">Enter your delivery location before opening WhatsApp</span>
+        </div>
+      </div>
+
+      <form id="waLocationForm">
+        <div class="field">
+          <label for="waCustName">Full Name *</label>
+          <input type="text" id="waCustName" required placeholder="e.g., Karthik Raja" />
+        </div>
+        <div class="field">
+          <label for="waCustPhone">Mobile / WhatsApp Number *</label>
+          <input type="tel" id="waCustPhone" required placeholder="+91 98765 43210" />
+        </div>
+        <div class="field">
+          <label for="waCustAddress">Delivery Address / Area &amp; PIN Code *</label>
+          <textarea id="waCustAddress" rows="3" required placeholder="House/Flat No, Street, Landmark, City, PIN Code"></textarea>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" id="waDetectLocBtn">📍 Add Current GPS Location</button>
+          <button type="submit" class="btn btn-whatsapp btn-full">Send Order on WhatsApp →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast-container" id="toastContainer"></div>
 
