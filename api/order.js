@@ -112,13 +112,24 @@ module.exports = async function handler(req, res) {
       : deliverySpeed === "pickup"
       ? "Store Pickup (Selaiyur, Chennai)"
       : "Standard Dispatch";
-  const paymentMethod = String(body.paymentMethod || "UPI / Direct Store Confirmation");
+  const paymentMethod = String(body.paymentMethod || "Prepaid UPI QR Booking");
+  const utr = String(body.utr || "").trim().slice(0, 40);
+  const upiId = String(body.upiId || "").trim().slice(0, 80);
+
+  const utrBanner = utr
+    ? `<div style="margin-top:14px;padding:12px 14px;background:#0e2417;border:1px solid #1ea952;border-radius:8px;color:#b8f7cf;font-size:14px;">
+        <strong>PREPAID UPI BOOKING — VERIFY UTR:</strong> <code style="font-size:15px;color:#ffffff;">${escapeHtml(utr)}</code>
+        ${upiId ? `<br/><span style="font-size:12px;color:#8ee8b0;">Paid to UPI ID: ${escapeHtml(upiId)}</span>` : ""}
+      </div>`
+    : "";
 
   const summaryBlock = `
+    ${utrBanner}
     <div style="margin-top:16px;padding:14px;background:#121318;border:1px solid #262934;border-radius:8px;font-size:14px;line-height:1.7;">
       <div><strong>Order ID:</strong> ${escapeHtml(orderId)}</div>
       <div><strong>Delivery:</strong> ${escapeHtml(deliveryMethod)}</div>
       <div><strong>Payment:</strong> ${escapeHtml(paymentMethod)}</div>
+      ${utr ? `<div><strong>UPI Ref / UTR:</strong> ${escapeHtml(utr)}</div>` : ""}
       <div><strong>Subtotal:</strong> ${formatInr(subtotal)}</div>
       <div><strong>Shipping:</strong> ${shipping === 0 ? "FREE" : formatInr(shipping)}</div>
       <div style="font-size:17px;color:#ff3b48;"><strong>Total Payable: ${formatInr(total)}</strong></div>
