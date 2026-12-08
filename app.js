@@ -871,18 +871,10 @@
   function updateUpiQr(totalAmount) {
     const upiId = DATA.brand.upiId || "Vyapar.178760148393@hdfcbank";
     const amountEl = document.getElementById("upiPayAmount");
-    const qrImg = document.getElementById("upiQrImg");
-    const deepLink = document.getElementById("upiDeepLinkBtn");
     const upiIdText = document.getElementById("upiIdText");
 
     if (upiIdText) upiIdText.textContent = upiId;
     if (amountEl) amountEl.textContent = formatMoney(totalAmount);
-
-    const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent("4M SUPPLEMENT")}&am=${Math.max(1, Math.round(totalAmount))}&cu=INR&tn=${encodeURIComponent("4M Supplement Prepaid Order")}`;
-    if (deepLink) deepLink.href = upiUri;
-    if (qrImg && totalAmount > 0) {
-      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(upiUri)}`;
-    }
   }
 
   function updateMiniCheckoutSummary() {
