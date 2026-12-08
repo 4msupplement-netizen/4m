@@ -813,7 +813,10 @@
         `Shipping: Depends on distance (confirmed on dispatch)`,
         `*Total (excl. distance delivery): ${formatMoney(totals.total)}*`,
         "",
-        "Please confirm dispatch availability from Selaiyur, Chennai."
+        "*Delivery Details (Please fill before sending):*",
+        "Name: ",
+        "Phone: ",
+        "Delivery Address / Location & PIN: "
       ].join("\n");
       window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
     });
