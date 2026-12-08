@@ -700,23 +700,12 @@
     badge.classList.add("bump");
   }
 
-  function getCartTotals(deliverySpeed = "standard") {
+  function getCartTotals() {
     const subtotal = state.cart.reduce((s, item) => s + item.price * item.qty, 0);
-
-    let shipping = 0;
-    if (state.cart.length > 0) {
-      if (deliverySpeed === "pickup") {
-        shipping = 0;
-      } else if (deliverySpeed === "express") {
-        shipping = 299;
-      } else {
-        shipping = subtotal >= DATA.brand.freeShippingThreshold ? 0 : 149;
-      }
-    }
     return {
       subtotal,
-      shipping,
-      total: subtotal + shipping,
+      shipping: 0,
+      total: subtotal,
       count: state.cart.reduce((s, i) => s + i.qty, 0)
     };
   }
@@ -726,14 +715,9 @@
     const totals = getCartTotals();
     document.getElementById("cartCount").textContent = totals.count;
 
-    const threshold = DATA.brand.freeShippingThreshold;
-    const remaining = Math.max(0, threshold - totals.subtotal);
-    const pct = Math.min(100, (totals.subtotal / threshold) * 100);
-    document.getElementById("shippingMeterFill").style.width = pct + "%";
+    document.getElementById("shippingMeterFill").style.width = totals.count > 0 ? "100%" : "0%";
     document.getElementById("shippingMeterText").innerHTML =
-      remaining <= 0 && totals.count > 0
-        ? `Unlocked <strong>FREE Standard Shipping!</strong>`
-        : `Add <strong>${formatMoney(remaining || threshold)}</strong> for FREE Standard Shipping`;
+      `Delivery charges <strong>depend on distance</strong> (confirmed on dispatch)`;
 
     if (!state.cart.length) {
       itemsEl.innerHTML = `<div class="cart-empty"><p>Your 4M gym bag is currently empty.</p><p style="font-size:0.85rem; margin-top:0.4rem;">Pick a supplement pack or combo to begin.</p></div>`;
@@ -763,7 +747,7 @@
 
     document.getElementById("cartSubtotal").textContent = formatMoney(totals.subtotal);
     document.getElementById("cartShipping").textContent =
-      totals.count === 0 ? "₹0" : totals.shipping === 0 ? "FREE" : formatMoney(totals.shipping);
+      totals.count === 0 ? "₹0" : "Depends on distance";
     document.getElementById("cartTotal").textContent = formatMoney(totals.total);
   }
 
@@ -826,8 +810,8 @@
         "*4M SUPPLEMENT — NEW ORDER*",
         ...lines,
         `Subtotal: ${formatMoney(totals.subtotal)}`,
-        `Shipping: ${totals.shipping === 0 ? "FREE" : formatMoney(totals.shipping)}`,
-        `*Total Payable: ${formatMoney(totals.total)}*`,
+        `Shipping: Depends on distance (confirmed on dispatch)`,
+        `*Total (excl. distance delivery): ${formatMoney(totals.total)}*`,
         "",
         "Please confirm dispatch availability from Selaiyur, Chennai."
       ].join("\n");
@@ -880,10 +864,11 @@
   function updateMiniCheckoutSummary() {
     const speed = document.querySelector('input[name="deliverySpeed"]:checked')?.value || "standard";
     const totals = getCartTotals(speed);
-    const speedLabel = speed === "express" ? "Express 24h Air" : speed === "pickup" ? "Selaiyur Store Pickup" : "Standard";
+    const speedLabel = speed === "express" ? "Express Priority" : speed === "pickup" ? "Selaiyur Store Pickup" : "Standard";
+    const shipText = speed === "pickup" ? "FREE (Store Pickup)" : "Depends on distance";
     document.getElementById("checkoutSummaryMini").innerHTML = `
       <div style="display:flex; justify-content:space-between;"><span>Items (${totals.count})</span><strong>${formatMoney(totals.subtotal)}</strong></div>
-      <div style="display:flex; justify-content:space-between;"><span>Shipping (${speedLabel})</span><strong>${totals.shipping === 0 ? "FREE" : formatMoney(totals.shipping)}</strong></div>
+      <div style="display:flex; justify-content:space-between;"><span>Shipping (${speedLabel})</span><strong>${shipText}</strong></div>
       <div style="display:flex; justify-content:space-between; font-size:1.15rem; margin-top:0.45rem; border-top:1px solid var(--border-subtle); padding-top:0.45rem;"><span>Order Total</span><strong class="text-red">${formatMoney(totals.total)}</strong></div>
     `;
     updateUpiQr(totals.total);
