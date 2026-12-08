@@ -713,7 +713,7 @@
             <div class="delivery-options">
               <label class="radio-card">
                 <input type="radio" name="paymentType" value="instant" checked />
-                <span><strong>UPI / GPay / PhonePe</strong> — Pay +91 75581 90490 on dispatch confirmation</span>
+                <span><strong>Prepaid UPI QR Booking (GPay / PhonePe / Paytm)</strong> — Instant Scan &amp; UTR</span>
               </label>
               <label class="radio-card">
                 <input type="radio" name="paymentType" value="cod" />
@@ -726,8 +726,27 @@
             </div>
           </div>
 
-          <div id="upiInfoBox" class="ticket-box" style="margin-bottom:0.85rem;">
-            <strong>Instant Receipt & WhatsApp Verification:</strong> After placing your order, an itemized receipt is emailed to you &amp; <strong>4msupplement@gmail.com</strong>, and you can confirm via WhatsApp at <strong>+91 75581 90490</strong>.
+          <div id="upiInfoBox" class="upi-qr-panel">
+            <div class="upi-qr-box">
+              <img id="upiQrImg" src="assets/upi-qr.jpg" alt="4M Supplement PayZapp UPI QR Code" onerror="this.onerror=null;this.src='assets/upi-qr.jpg';" />
+              <span class="upi-scan-cap">GPay • PhonePe • Paytm • BHIM</span>
+            </div>
+            <div class="upi-qr-details">
+              <div class="upi-amount-row">
+                <span>Prepaid Amount</span>
+                <strong id="upiPayAmount" class="text-red">₹0</strong>
+              </div>
+              <div class="upi-id-row">
+                <code id="upiIdText">Vyapar.178760148393@hdfcbank</code>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyUpiBtn">Copy</button>
+              </div>
+              <a id="upiDeepLinkBtn" href="#" class="btn btn-whatsapp btn-sm" style="width:100%; justify-content:center;">Open UPI App &amp; Pay</a>
+              <div class="field" style="margin-top:0.55rem; margin-bottom:0;">
+                <label for="upiUtrInput">UPI Ref / 12-Digit UTR Number *</label>
+                <input type="text" id="upiUtrInput" maxlength="30" placeholder="e.g., 434218901234" />
+                <span class="upi-hint">Scan QR or tap Open UPI App above, then enter your UTR/Ref No. to confirm prepaid booking.</span>
+              </div>
+            </div>
           </div>
 
           <div class="checkout-order-mini" id="checkoutSummaryMini"></div>

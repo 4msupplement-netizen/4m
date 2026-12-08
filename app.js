@@ -868,6 +868,23 @@
     if (step === 2) updateMiniCheckoutSummary();
   }
 
+  function updateUpiQr(totalAmount) {
+    const upiId = DATA.brand.upiId || "Vyapar.178760148393@hdfcbank";
+    const amountEl = document.getElementById("upiPayAmount");
+    const qrImg = document.getElementById("upiQrImg");
+    const deepLink = document.getElementById("upiDeepLinkBtn");
+    const upiIdText = document.getElementById("upiIdText");
+
+    if (upiIdText) upiIdText.textContent = upiId;
+    if (amountEl) amountEl.textContent = formatMoney(totalAmount);
+
+    const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent("4M SUPPLEMENT")}&am=${Math.max(1, Math.round(totalAmount))}&cu=INR&tn=${encodeURIComponent("4M Supplement Prepaid Order")}`;
+    if (deepLink) deepLink.href = upiUri;
+    if (qrImg && totalAmount > 0) {
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(upiUri)}`;
+    }
+  }
+
   function updateMiniCheckoutSummary() {
     const speed = document.querySelector('input[name="deliverySpeed"]:checked')?.value || "standard";
     const totals = getCartTotals(speed);
@@ -877,6 +894,7 @@
       <div style="display:flex; justify-content:space-between;"><span>Shipping (${speedLabel})</span><strong>${totals.shipping === 0 ? "FREE" : formatMoney(totals.shipping)}</strong></div>
       <div style="display:flex; justify-content:space-between; font-size:1.15rem; margin-top:0.45rem; border-top:1px solid var(--border-subtle); padding-top:0.45rem;"><span>Order Total</span><strong class="text-red">${formatMoney(totals.total)}</strong></div>
     `;
+    updateUpiQr(totals.total);
   }
 
   async function postJsonApi(url, payload) {
@@ -909,6 +927,15 @@
 
     document.getElementById("backToStep1Btn").addEventListener("click", () => setCheckoutStep(1));
 
+    const copyUpiBtn = document.getElementById("copyUpiBtn");
+    if (copyUpiBtn) {
+      copyUpiBtn.addEventListener("click", () => {
+        const upiId = DATA.brand.upiId || "Vyapar.178760148393@hdfcbank";
+        if (navigator.clipboard) navigator.clipboard.writeText(upiId);
+        showToast("Store UPI ID copied: " + upiId);
+      });
+    }
+
     document.querySelectorAll('input[name="deliverySpeed"]').forEach((r) => {
       r.addEventListener("change", updateMiniCheckoutSummary);
     });
@@ -925,13 +952,22 @@
       const submitBtn = document.getElementById("placeOrderBtn");
       const speed = document.querySelector('input[name="deliverySpeed"]:checked').value;
       const payType = document.querySelector('input[name="paymentType"]:checked').value;
+      const utrInput = document.getElementById("upiUtrInput");
+      const utr = utrInput ? utrInput.value.trim() : "";
+
+      if (payType === "instant" && !/^[A-Za-z0-9]{6,30}$/.test(utr)) {
+        if (utrInput) utrInput.focus();
+        showToast("Please scan the QR and enter your 12-digit UPI UTR / Ref number.");
+        return;
+      }
+
       const totals = getCartTotals(speed);
       const orderId = "4M-2026-" + Math.floor(1000 + Math.random() * 9000);
       const deliveryMethod =
         speed === "express" ? "Express 24h Air" : speed === "pickup" ? "Store Pickup (Selaiyur)" : "Standard Dispatch";
       const paymentMethod =
         payType === "instant"
-          ? "UPI / GPay / PhonePe"
+          ? `Prepaid UPI QR (UTR: ${utr})`
           : payType === "store"
           ? "Pay at Store (Selaiyur)"
           : "Cash on Delivery";
@@ -949,6 +985,7 @@
         subtotal: totals.subtotal,
         shipping: totals.shipping,
         total: totals.total,
+        utr: payType === "instant" ? utr : "",
         paymentMethod,
         deliverySpeed: speed,
         deliveryMethod,
@@ -965,7 +1002,9 @@
         customer: newOrder.customer,
         items: newOrder.items,
         deliverySpeed: speed,
-        paymentMethod: newOrder.paymentMethod
+        paymentMethod: newOrder.paymentMethod,
+        utr: newOrder.utr,
+        upiId: payType === "instant" ? DATA.brand.upiId : ""
       });
 
       if (submitBtn) {
@@ -979,6 +1018,7 @@
       state.cart = [];
       saveJSON(STORAGE_CART, state.cart);
       renderCart();
+      if (utrInput) utrInput.value = "";
 
       let deliveryStatusNote = "Saved on this device. Tap Send on WhatsApp below to dispatch immediately.";
       if (apiResult.ok && apiResult.customerEmailSent && apiResult.storeEmailSent) {
@@ -996,8 +1036,11 @@
         `Ship To: ${newOrder.customer.address}`,
         ...newOrder.items.map((i, idx) => `${idx + 1}. ${i.name} (${i.flavor} • ${i.size}) × ${i.qty} = ${formatMoney(i.price * i.qty)}`),
         `Method: ${newOrder.deliveryMethod} | ${newOrder.paymentMethod}`,
+        newOrder.utr ? `UPI UTR Ref: ${newOrder.utr}` : null,
         `*Total Payable: ${formatMoney(newOrder.total)}*`
-      ].join("\n");
+      ]
+        .filter(Boolean)
+        .join("\n");
 
       document.getElementById("orderConfirmPane").innerHTML = `
         <div class="order-receipt">

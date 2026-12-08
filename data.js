@@ -8,6 +8,7 @@ window.FOUR_M_DATA = {
     tagline: "100% Authentic Protein Store • Chennai, India",
     phone: "+91 75581 90490",
     whatsapp: "+917558190490",
+    upiId: "Vyapar.178760148393@hdfcbank",
     email: "4msupplement@gmail.com",
     wholesaleEmail: "4msupplement@gmail.com",
     address: "First Floor, Shop No 3, Thirumalai Complex, No 6 & 7, Hassan Colony, IAF Road, Indra Nagar, Selaiyur, Chennai - 600073",
